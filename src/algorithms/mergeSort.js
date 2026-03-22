@@ -54,20 +54,17 @@ async function mergeSortHelper(start, end) {
 }
 
 export async function mergeSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Merge Sort")) return;
 
   try {
     await mergeSortHelper(0, visualizer.array.length - 1);
     
     if (visualizer.isRunning) {
-      for (let i = 0; i < visualizer.array.length; i++) {
-        visualizer.updateBarColor(i, COLORS.SORTED);
-      }
+      visualizer.markAllSorted();
     }
   } catch (error) {
     console.error('Merge Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Merge Sort");
   }
-
-  visualizer.isRunning = false;
 }

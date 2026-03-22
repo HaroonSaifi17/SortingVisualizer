@@ -8,27 +8,61 @@
 </head>
 
 <body>
-  <div class="control-box">
-    <div class="control-item">
-      <label for="sizeRange">Array Size:</label>
-      <input id="sizeRange" type="range" min="10" max="100" value="50" />
-    </div>
-    <div class="control-item">
-      <label for="speedRange">Animation Speed:</label>
-      <input id="speedRange" type="range" min="0" max="5000" value="2500" />
-    </div>
-    <div class="button-group">
-      <button id="bubble-sort">Bubble Sort</button>
-      <button id="insertion-sort">Insertion Sort</button>
-      <button id="quick-sort">Quick Sort</button>
-      <button id="merge-sort">Merge Sort</button>
-      <button id="heap-sort">Heap Sort</button>
-      <button id="selection-sort">Selection Sort</button>
-      <button id="shell-sort">Shell Sort</button>
-      <button id="reset">Reset</button>
-    </div>
+  <div class="app-shell">
+    <header class="masthead">
+      <p class="chip">Retro Lab Console</p>
+      <h1>Sorting Visualizer</h1>
+      <p class="subtitle">Watch classic sorting algorithms race on a vintage-inspired command deck.</p>
+    </header>
+
+    <section class="panel control-box" aria-label="Sorting controls">
+      <div class="control-item">
+        <div class="label-row">
+          <label for="sizeRange">Array Size</label>
+          <span id="sizeValue" class="readout">50</span>
+        </div>
+        <input id="sizeRange" type="range" min="10" max="100" value="50" />
+      </div>
+      <div class="control-item">
+        <div class="label-row">
+          <label for="speedRange">Animation Speed</label>
+          <span id="speedValue" class="readout">Balanced</span>
+        </div>
+        <input id="speedRange" type="range" min="0" max="5000" value="2500" />
+      </div>
+      <div class="control-item control-inline">
+        <label for="soundToggle">Sound</label>
+        <input id="soundToggle" type="checkbox" checked />
+      </div>
+      <div class="button-group" role="group" aria-label="Sorting algorithms">
+        <button id="bubble-sort">Bubble</button>
+        <button id="insertion-sort">Insertion</button>
+        <button id="quick-sort">Quick</button>
+        <button id="merge-sort">Merge</button>
+        <button id="heap-sort">Heap</button>
+        <button id="selection-sort">Selection</button>
+        <button id="shell-sort">Shell</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel stage" aria-label="Visualization stage">
+      <div class="stage-head">
+        <p id="statusText">Ready for launch</p>
+        <div class="legend" aria-label="Color legend">
+          <span><i class="dot dot-default"></i>Idle</span>
+          <span><i class="dot dot-compare"></i>Compare</span>
+          <span><i class="dot dot-swap"></i>Swap</span>
+          <span><i class="dot dot-sorted"></i>Sorted</span>
+        </div>
+      </div>
+      <div id="container" aria-live="polite"></div>
+    </section>
+
+    <footer class="footnote">
+      <span>Tip: lower size + high speed for dramatic finishes.</span>
+    </footer>
   </div>
-  <div id="container"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 

@@ -45,8 +45,7 @@ async function heapify(n, i) {
 }
 
 export async function heapSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Heap Sort")) return;
 
   try {
     const n = visualizer.array.length;
@@ -71,8 +70,7 @@ export async function heapSort() {
     }
   } catch (error) {
     console.error('Heap Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Heap Sort");
   }
-
-  visualizer.isRunning = false;
 }
-

@@ -50,20 +50,17 @@ async function quickSortHelper(low, high) {
 }
 
 export async function quickSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Quick Sort")) return;
 
   try {
     await quickSortHelper(0, visualizer.array.length - 1);
     
     if (visualizer.isRunning) {
-      for (let i = 0; i < visualizer.array.length; i++) {
-        visualizer.updateBarColor(i, COLORS.SORTED);
-      }
+      visualizer.markAllSorted();
     }
   } catch (error) {
     console.error('Quick Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Quick Sort");
   }
-
-  visualizer.isRunning = false;
 }

@@ -2,8 +2,7 @@ import { COLORS } from '../utils/constants.js';
 import { visualizer } from '../utils/visualizer.js';
 
 export async function bubbleSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Bubble Sort")) return;
 
   const n = visualizer.array.length;
   try {
@@ -34,13 +33,11 @@ export async function bubbleSort() {
     }
 
     if (visualizer.isRunning) {
-      for (let k = 0; k < n; k++) {
-        visualizer.updateBarColor(k, COLORS.SORTED);
-      }
+      visualizer.markAllSorted();
     }
   } catch (error) {
     console.error('Bubble Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Bubble Sort");
   }
-  
-  visualizer.isRunning = false;
 }

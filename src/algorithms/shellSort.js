@@ -2,8 +2,7 @@ import { COLORS } from '../utils/constants.js';
 import { visualizer } from '../utils/visualizer.js';
 
 export async function shellSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Shell Sort")) return;
 
   try {
     const n = visualizer.array.length;
@@ -42,7 +41,7 @@ export async function shellSort() {
     }
   } catch (error) {
     console.error('Shell Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Shell Sort");
   }
-
-  visualizer.isRunning = false;
 }

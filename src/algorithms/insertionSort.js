@@ -2,8 +2,7 @@ import { COLORS } from '../utils/constants.js';
 import { visualizer } from '../utils/visualizer.js';
 
 export async function insertionSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Insertion Sort")) return;
 
   const n = visualizer.array.length;
   try {
@@ -31,13 +30,11 @@ export async function insertionSort() {
     }
 
     if (visualizer.isRunning) {
-      for (let i = 0; i < n; i++) {
-        visualizer.updateBarColor(i, COLORS.SORTED);
-      }
+      visualizer.markAllSorted();
     }
   } catch (error) {
     console.error('Insertion Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Insertion Sort");
   }
-
-  visualizer.isRunning = false;
 }

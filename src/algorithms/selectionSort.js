@@ -2,8 +2,7 @@ import { COLORS } from '../utils/constants.js';
 import { visualizer } from '../utils/visualizer.js';
 
 export async function selectionSort() {
-  if (visualizer.isRunning) return;
-  visualizer.isRunning = true;
+  if (!visualizer.beginSort("Selection Sort")) return;
 
   try {
     const n = visualizer.array.length;
@@ -43,7 +42,7 @@ export async function selectionSort() {
     }
   } catch (error) {
     console.error('Selection Sort Error:', error);
+  } finally {
+    visualizer.finishSort("Selection Sort");
   }
-
-  visualizer.isRunning = false;
 }
