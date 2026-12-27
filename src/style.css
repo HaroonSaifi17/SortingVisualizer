@@ -340,3 +340,8 @@ button:disabled {
     transform: translateY(0);
   }
 }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
