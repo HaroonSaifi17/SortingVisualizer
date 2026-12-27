@@ -25,7 +25,7 @@
       </div>
       <div class="control-item">
         <div class="label-row">
-          <label for="speedRange">Animation Speed</label>
+          <label for="speedRange">Step Delay</label>
           <span id="speedValue" class="readout">Balanced</span>
         </div>
         <input id="speedRange" type="range" min="0" max="5000" value="2500" />
@@ -48,7 +48,7 @@
 
     <section class="panel stage" aria-label="Visualization stage">
       <div class="stage-head">
-        <p id="statusText">Ready for launch</p>
+        <p id="statusText" role="status">Ready for launch</p>
         <div class="legend" aria-label="Color legend">
           <span><i class="dot dot-default"></i>Idle</span>
           <span><i class="dot dot-compare"></i>Compare</span>
